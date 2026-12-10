@@ -1,0 +1,42 @@
+import { defineAstroPaperConfig } from "./src/types/config";
+
+export default defineAstroPaperConfig({
+  site: {
+    url: "https://maisie-ai-blog.edgeone.app/",
+    title: "Maisie AI Blog",
+    description:
+      "一手 AI 信息与深度思考 | First-hand AI insights & reflections by Maisie.",
+    author: "Maisie",
+    profile: "https://lantu2019.feishu.cn/wiki/SmYFwrr2YiHbk9kAKh2cywaqnsb",
+    ogImage: "default-og.jpg",
+    lang: "zh",
+    timezone: "Asia/Shanghai",
+    dir: "ltr",
+  },
+  posts: {
+    perPage: 6,
+    perIndex: 6,
+  },
+  features: {
+    lightAndDarkMode: true,
+    dynamicOgImage: false,
+    showArchives: true,
+    showBackButton: true,
+    editPost: {
+      enabled: false,
+    },
+    search: "pagefind",
+    toc: true,
+  },
+  socials: [
+    { name: "x", url: "https://x.com/" },
+    { name: "github", url: "https://github.com/" },
+    { name: "mail", url: "mailto:yangxiyuebupt@gmail.com" },
+  ],
+  shareLinks: [
+    { name: "x", url: "https://x.com/intent/post?url=" },
+    { name: "telegram", url: "https://t.me/share/url?url=" },
+    { name: "whatsapp", url: "https://wa.me/?text=" },
+    { name: "mail", url: "mailto:?subject=See%20this%20post&body=" },
+  ],
+});

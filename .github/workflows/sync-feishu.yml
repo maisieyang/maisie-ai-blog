@@ -1,0 +1,47 @@
+name: Sync Feishu Wiki & Translate
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Runs daily at 09:00 and 17:00 Beijing Time (UTC+8)
+    - cron: "0 1,9 * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Sync Feishu Wiki to Markdown
+        env:
+          FEISHU_APP_ID: ${{ secrets.FEISHU_APP_ID }}
+          FEISHU_APP_SECRET: ${{ secrets.FEISHU_APP_SECRET }}
+          FEISHU_SPACE_ID: ${{ secrets.FEISHU_SPACE_ID }}
+        run: node scripts/sync-feishu.mjs
+
+      - name: Incremental ZH -> EN Translation
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: node scripts/translate-en.mjs
+
+      - name: Commit and push updated posts
+        run: |
+          git config user.name "Maisie Blog Bot"
+          git config user.email "bot@maisie-ai-blog.local"
+          git add src/content/posts public/images/feishu scripts/.sync-state.json exports/substack
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "chore: sync Feishu posts & EN translations"
+            git push
+          fi
