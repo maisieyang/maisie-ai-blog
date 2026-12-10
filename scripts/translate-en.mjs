@@ -51,7 +51,16 @@ function parseFrontmatter(raw) {
 
 async function translateWithGemini({ title, description, tags, body }) {
   const apiKey = process.env.GEMINI_API_KEY;
-  const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+  const preferred = process.env.GEMINI_MODEL || "gemini-flash-latest";
+  const candidates = Array.from(
+    new Set([
+      preferred,
+      "gemini-flash-latest",
+      "gemini-3.5-flash",
+      "gemini-3.5-flash-lite",
+      "gemini-flash-lite-latest",
+    ])
+  );
   const prompt = `You are a bilingual AI technology editor translating a Chinese blog post by Maisie into crisp, natural, publication-grade English (like Substack / Stratechery / Simon Willison's blog).
 
 Rules:
@@ -62,23 +71,36 @@ Rules:
 Input JSON:
 ${JSON.stringify({ title, description, tags, body })}`;
 
-  const res = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`,
-    {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        contents: [{ parts: [{ text: prompt }] }],
-        generationConfig: { responseMimeType: "application/json" },
-      }),
+  let lastErr = null;
+  for (const model of candidates) {
+    const res = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": apiKey,
+        },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: { responseMimeType: "application/json" },
+        }),
+      }
+    );
+    const data = await res.json();
+    const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
+    if (text) {
+      console.log(`  Translated via Gemini model: ${model}`);
+      return JSON.parse(text);
     }
-  );
-  const data = await res.json();
-  const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
-  if (!text) {
-    throw new Error(`Gemini translation failed: ${JSON.stringify(data)}`);
+    lastErr = `model=${model} -> ${JSON.stringify(data)}`;
+    if (data.error?.code === 503 || data.error?.code === 429 || data.error?.code === 404) {
+      console.warn(`  Model ${model} unavailable (${data.error?.code}), trying fallback...`);
+      continue;
+    }
+    break;
   }
-  return JSON.parse(text);
+  throw new Error(`Gemini translation failed: ${lastErr}`);
 }
 
 async function translateWithOpenAI({ title, description, tags, body }) {
