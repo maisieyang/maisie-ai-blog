@@ -2,7 +2,7 @@ import { defineAstroPaperConfig } from "./src/types/config";
 
 export default defineAstroPaperConfig({
   site: {
-    url: "https://maisie-ai-blog.edgeone.app/",
+    url: "https://maisie-ai-blog-dpzk3bkvliav.edgeone.dev/",
     title: "Maisie AI Blog",
     description:
       "一手 AI 信息与深度思考 | First-hand AI insights & reflections by Maisie.",

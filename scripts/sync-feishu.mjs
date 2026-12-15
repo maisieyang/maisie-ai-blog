@@ -486,12 +486,14 @@ async function main() {
     const outFile = path.join(ZH_DIR, `${slug}.md`);
     fs.writeFileSync(outFile, markdown, "utf8");
 
+    const prev = state.posts[node.node_token] ?? {};
+    const changed = prev.zhHash !== hash || prev.title !== title || prev.slug !== slug;
     state.posts[node.node_token] = {
-      ...(state.posts[node.node_token] ?? {}),
+      ...prev,
       slug,
       title,
       zhHash: hash,
-      updatedAt: new Date().toISOString(),
+      updatedAt: changed ? new Date().toISOString() : prev.updatedAt,
     };
 
     syncedCount++;
