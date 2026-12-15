@@ -1,11 +1,11 @@
 ---
 title: "关于"
-description: "关于 Maisie 与 Maisie AI Blog"
+description: "关于 Maisie 与 Maisie's Notes"
 ---
 
 你好，我是 **Maisie**。
 
-**Maisie AI Blog** 是我的个人知识专栏，专注于记录：
+**Maisie's Notes** 是我的个人专栏，专注于记录「一手 AI 信息、构建与思考」：
 
 - **一手 AI 前沿信息**：模型更新、Agent 工作流、真实工具实测与趋势追踪；
 - **专业与产品思考**：从理解技术边界到亲手构建，沉淀独立判断；

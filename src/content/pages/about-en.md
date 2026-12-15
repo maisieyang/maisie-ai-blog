@@ -1,11 +1,11 @@
 ---
 title: "About"
-description: "About Maisie and Maisie AI Blog."
+description: "About Maisie and Maisie's Notes."
 ---
 
 Hi, I'm **Maisie**.
 
-**Maisie AI Blog** is my personal publication dedicated to:
+**Maisie's Notes** is my personal space for first-hand AI insights, building & reflections:
 
 - **First-hand AI insights**: hands-on evaluations of new models, agentic workflows, and frontier tools;
 - **Deep reflections on AI & product building**: moving from understanding to building, distilled into actionable notes;

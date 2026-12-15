@@ -11,8 +11,7 @@ export async function GET() {
 
   return rss({
     title: `${config.site.title} (English)`,
-    description:
-      "First-hand AI insights, hands-on notes, and reflections by Maisie.",
+    description: "First-hand AI insights, building & reflections.",
     site: config.site.url,
     items: sortedPosts.map(({ data, id, filePath }) => ({
       link: getPostUrl(id, filePath, "en"),

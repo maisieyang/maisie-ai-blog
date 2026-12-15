@@ -1,6 +1,6 @@
-# Maisie AI Blog
+# Maisie's Notes
 
-一手 AI 信息与深度思考 | First-hand AI insights & reflections by Maisie.
+一手 AI 信息、构建与思考 | First-hand AI insights, building & reflections.
 
 基于 **AstroPaper** 打造的极简中英双语个人博客，以 **飞书知识库（Wiki）** 作为唯一写作源，通过自动化流水线同步文章、下载本地图片、增量 AI 翻译英文版，并托管在 **腾讯云 EdgeOne Pages** 实现国内与海外极速直连。
 
