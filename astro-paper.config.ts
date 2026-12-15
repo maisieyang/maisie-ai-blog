@@ -31,7 +31,7 @@ export default defineAstroPaperConfig({
   socials: [
     { name: "x", url: "https://x.com/" },
     { name: "github", url: "https://github.com/maisieyang" },
-    { name: "mail", url: "mailto:yangxiyuebupt@gmail.com" },
+    { name: "mail", url: "mailto:maisieyang@outlook.com" },
   ],
   shareLinks: [
     { name: "x", url: "https://x.com/intent/post?url=" },
